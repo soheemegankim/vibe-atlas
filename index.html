@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="generator" content="Observable Framework v1.13.4">
+<title>Vibe Atlas</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="preload" as="style" href="./_observablehq/theme-air,near-midnight.b050d634.css">
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" crossorigin>
+<link rel="stylesheet" type="text/css" href="./_observablehq/theme-air,near-midnight.b050d634.css">
+<link rel="modulepreload" href="./_observablehq/client.d3aa9e0a.js">
+<link rel="modulepreload" href="./_observablehq/runtime.13bc3751.js">
+<link rel="modulepreload" href="./_observablehq/stdlib.3a5bae2b.js">
+<link rel="modulepreload" href="./_npm/d3@7.9.2/172963d6.js">
+<link rel="modulepreload" href="./_npm/htl@1.0.0/11521f02.js">
+<link rel="modulepreload" href="./_npm/@observablehq/plot@0.6.19/2e9f152c.js">
+<link rel="modulepreload" href="./_npm/d3-dsv@3.0.2/4a4147a2.js">
+<link rel="modulepreload" href="./_npm/d3-array@3.2.5/52d144d7.js">
+<link rel="modulepreload" href="./_npm/d3-axis@3.0.1/c0e5fbdf.js">
+<link rel="modulepreload" href="./_npm/d3-brush@3.0.1/321ca391.js">
+<link rel="modulepreload" href="./_npm/d3-chord@3.0.2/468a53d3.js">
+<link rel="modulepreload" href="./_npm/d3-color@3.1.1/91613843.js">
+<link rel="modulepreload" href="./_npm/d3-contour@4.0.3/8e79d948.js">
+<link rel="modulepreload" href="./_npm/d3-delaunay@6.0.6/d6c84ddb.js">
+<link rel="modulepreload" href="./_npm/d3-dispatch@3.0.2/a70bd0ef.js">
+<link rel="modulepreload" href="./_npm/d3-drag@3.0.1/47229f37.js">
+<link rel="modulepreload" href="./_npm/d3-ease@3.0.2/ca4f77fd.js">
+<link rel="modulepreload" href="./_npm/d3-fetch@3.0.2/eef84249.js">
+<link rel="modulepreload" href="./_npm/d3-force@3.0.1/c1b23a7b.js">
+<link rel="modulepreload" href="./_npm/d3-format@3.1.3/b1442952.js">
+<link rel="modulepreload" href="./_npm/d3-geo@3.1.2/e07dc79e.js">
+<link rel="modulepreload" href="./_npm/d3-hierarchy@3.1.3/d3b0a1aa.js">
+<link rel="modulepreload" href="./_npm/d3-interpolate@3.0.2/6de199be.js">
+<link rel="modulepreload" href="./_npm/d3-path@3.1.1/9eb769d3.js">
+<link rel="modulepreload" href="./_npm/d3-polygon@3.0.2/93595b54.js">
+<link rel="modulepreload" href="./_npm/d3-quadtree@3.0.2/80bafd54.js">
+<link rel="modulepreload" href="./_npm/d3-random@3.0.2/8bf3f736.js">
+<link rel="modulepreload" href="./_npm/d3-scale@4.0.3/d15d690b.js">
+<link rel="modulepreload" href="./_npm/d3-scale-chromatic@3.1.1/287966da.js">
+<link rel="modulepreload" href="./_npm/d3-selection@3.0.1/c4158eb5.js">
+<link rel="modulepreload" href="./_npm/d3-shape@3.2.1/a41eab18.js">
+<link rel="modulepreload" href="./_npm/d3-time@3.1.1/acaa76bc.js">
+<link rel="modulepreload" href="./_npm/d3-time-format@4.1.1/d561e9cd.js">
+<link rel="modulepreload" href="./_npm/d3-timer@3.0.2/ea7e7cf7.js">
+<link rel="modulepreload" href="./_npm/d3-transition@3.0.2/f861168f.js">
+<link rel="modulepreload" href="./_npm/d3-zoom@3.0.1/c1f09323.js">
+<link rel="icon" href="./_file/observable.1af93621.png" type="image/png" sizes="32x32">
+<script type="module">
+
+import {define} from "./_observablehq/client.d3aa9e0a.js";
+import {registerFile} from "./_observablehq/stdlib.3a5bae2b.js";
+
+registerFile("./high_popularity_spotify_data.csv", {"name":"./high_popularity_spotify_data.csv","mimeType":"text/csv","path":"./_file/high_popularity_spotify_data.ba70ab2d.csv","lastModified":1797025263298,"size":730216});
+
+define({id: "5f8694d7", inputs: ["html"], outputs: ["styles"], body: (html) => {
+const styles = html`<style>
+/* Vibe Atlas · Spotify-style dark theme. Same palette and font as the slides. */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap");
+:root {
+  --bg: #121212; --surface: #181818; --raised: #282828; --line: #2a2a2a;
+  --text: #ffffff; --muted: #b3b3b3; --dim: #727272;
+  --green: #1DB954; --lime: #CDF564; --pink: #FF4FA3; --purple: #9B5CF6;
+}
+
+/* ---------- page ---------- */
+/* The whole page, not just the middle column: Observable wraps the notebook in its own white
+   containers, and Framework (the website) has its own theme colors. Both get the dark background. */
+:root { color-scheme: dark; --theme-background: #121212; --theme-background-alt: #181818; --theme-foreground: #ffffff;
+  --theme-foreground-muted: #b3b3b3; --theme-foreground-faint: #535353; --theme-foreground-focus: #1DB954; }
+html, body, #__next, #__next > div, main, [class*="bg-white"], #observablehq-main, #observablehq-center, #observablehq-header, #observablehq-footer {
+  background-color: var(--bg) !important; color: var(--text) !important; }
+body h1, body h2, body h3, body h4, body p, body li, body td, body th, body em, body strong { font-family: Figtree, system-ui, sans-serif !important; }
+body h1 {
+  font-weight: 900 !important; font-size: 76px !important; line-height: 1 !important; letter-spacing: -0.03em; margin: 24px 0 10px !important;
+  background: linear-gradient(90deg, var(--green), var(--lime) 45%, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent !important;
+}
+body h1 + h2 { font-size: 28px !important; font-weight: 700 !important; margin-top: 0 !important; color: var(--text) !important; }
+body h2 { color: var(--text) !important; font-weight: 800 !important; font-size: 34px !important; letter-spacing: -0.02em; margin-top: 56px !important; }
+body h3 { color: var(--text) !important; font-weight: 700 !important; }
+body p, body li, body td { color: var(--muted) !important; font-size: 17px; line-height: 1.6; }
+body strong, body b { color: var(--text) !important; }
+body em { color: var(--text) !important; }
+body a { color: var(--green) !important; }
+body hr { border: 0; border-top: 1px solid var(--line) !important; margin: 48px 0; }
+body table { border-collapse: collapse; }
+body th { color: var(--text) !important; text-align: left; border-bottom: 1px solid #3a3a3a !important; padding: 8px 12px 8px 0; }
+body td { border-bottom: 1px solid var(--line) !important; padding: 8px 12px 8px 0; }
+body p code, body td code, body li code { background: var(--raised) !important; color: var(--lime) !important; border-radius: 4px; padding: 1px 6px; font-size: 0.88em; }
+
+/* ---------- charts and controls ---------- */
+.va { font: 15px/1.5 Figtree, system-ui, sans-serif; color: var(--text); }
+.va select { background: var(--raised); color: var(--text); border: 0; border-radius: 999px; padding: 6px 14px; font: 600 14px Figtree, system-ui; }
+.va input[type=range] { accent-color: var(--green); }
+.va button.btn { border: 1px solid var(--dim); background: transparent; color: var(--text); border-radius: 999px; padding: 8px 18px; cursor: pointer; font: 700 14px Figtree, system-ui; transition: transform .1s, border-color .1s; }
+.va button.btn:hover { border-color: var(--text); transform: scale(1.04); }
+.va button.btn.primary { background: var(--green); border-color: var(--green); color: #000; }
+.va .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.va .chip { border: 0; background: var(--raised); color: var(--text); border-radius: 999px; padding: 8px 16px; font: 600 14px Figtree, system-ui; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .15s; }
+.va .chip:hover { background: #3a3a3a; }
+.va .chip[aria-pressed=true] { background: var(--green); color: #000; }
+.va .chip i, .va .key i, .va .card-genre i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.va .row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 10px 0; font-size: 14px; color: var(--muted); }
+.va .row b { color: var(--text); }
+.va .ramp { width: 160px; height: 10px; border-radius: 5px; }
+.va .legend { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); margin: 8px 0; flex-wrap: wrap; }
+.va .key { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; color: var(--text); font-weight: 600; }
+.va .hint { font-size: 13px; color: var(--dim); }
+
+/* ---------- tooltip ---------- */
+.va-tip { position: fixed; display: none; z-index: 1000; pointer-events: none; max-width: 300px; background: var(--raised); color: var(--text);
+  border-radius: 10px; padding: 12px 14px; font: 13px/1.45 Figtree, system-ui, sans-serif; box-shadow: 0 12px 32px rgba(0,0,0,.6); }
+.va-tip .tip-title { font-weight: 800; font-size: 14px; }
+.va-tip .tip-sub { color: var(--muted); margin: 2px 0 8px; }
+.va-tip .tip-grid { display: grid; grid-template-columns: auto auto; gap: 2px 16px; justify-content: start; color: var(--muted); }
+.va-tip .tip-grid .b { color: var(--green); font-weight: 800; }
+.va-tip .tip-note { margin-top: 8px; font-size: 12px; color: var(--dim); }
+
+/* ---------- song card ---------- */
+.va .card { border-radius: 16px; padding: 20px; max-width: 400px; background: linear-gradient(180deg, #1f2f25, var(--surface) 140px); position: relative; color: var(--text); }
+.va .card h3 { margin: 0 0 2px; font-size: 22px; font-weight: 800; color: var(--text); }
+.va .card p { font-size: 14px; }
+.va .card-artist { margin: 0; color: var(--muted); }
+.va .card-genre { display: flex; align-items: center; gap: 6px; margin: 8px 0; color: var(--text) !important; font-weight: 600; }
+.va .card-gap { color: var(--text) !important; }
+.va .card-close { position: absolute; top: 10px; right: 12px; border: 0; background: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+.va .card-key { display: flex; gap: 16px; font-size: 12px; color: var(--muted); }
+.va .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.va .dot.song { background: var(--green); } .va .dot.avg { border: 1.6px solid var(--muted); background: var(--bg); }
+
+/* ---------- playlist: rows like a Spotify track list ---------- */
+.va .mood { background: linear-gradient(180deg, #2a1f3d, var(--bg) 220px); border-radius: 16px; padding: 20px; }
+.va .mood .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.va .mood label { display: grid; grid-template-columns: 210px minmax(140px, 1fr) 300px; align-items: center; gap: 16px; margin: 10px 0; color: var(--muted); font-size: 14px; }
+.va .mood label .q b { display: block; color: var(--text); font-size: 15px; }
+.va .mood label .q small { color: var(--dim); font-size: 12px; }
+.va .mood label input { width: 100%; }
+.va .mood label .ends { font-size: 13px; }
+.va .pl-head { display: flex; align-items: center; gap: 20px; margin: 24px 0 8px; }
+.va .pl-cover { width: 104px; height: 104px; border-radius: 8px; display: grid; place-items: center; font-size: 52px;
+  background: linear-gradient(135deg, var(--purple), var(--pink) 55%, var(--lime)); box-shadow: 0 10px 30px rgba(0,0,0,.5); flex: none; }
+.va .pl-eyebrow { font: 700 12px Figtree, system-ui; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.va .pl-title { font: 900 40px/1.05 Figtree, system-ui; letter-spacing: -0.02em; color: var(--text); margin: 4px 0 6px; }
+.va ol.pl { list-style: none; counter-reset: n; padding: 0; margin: 8px 0 0; }
+.va ol.pl li { counter-increment: n; display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+.va ol.pl li::before { content: counter(n); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.va ol.pl li:hover { background: var(--raised); }
+.va ol.pl .t { color: var(--text); font-weight: 600; }
+.va ol.pl .s { color: var(--muted); font-size: 13px; }
+.va ol.pl .m { color: var(--green); font-weight: 700; font-size: 13px; }
+/* ---------- floating genre bar (one filter for every chart) ---------- */
+.va-bar { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 160%); z-index: 900; display: flex; align-items: center; gap: 12px;
+  background: rgba(24,24,24,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 10px 8px 20px; box-shadow: 0 12px 40px rgba(0,0,0,.6); transition: transform .25s ease; max-width: calc(100vw - 40px); overflow-x: auto; pointer-events: none; }
+.va-bar.show { transform: translate(-50%, 0); pointer-events: auto; }
+body { padding-bottom: 110px; } /* room so the floating bar never covers the last songs */
+.va-bar .chips { margin: 0; flex-wrap: nowrap; }
+.va-bar .chip { white-space: nowrap; }
+.va-bar-label { color: var(--muted); font: 800 12px Figtree, system-ui; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+</style>`;
+document.head.append(styles);
+return {styles};
+}});
+
+define({id: "acd071c8", mode: "inline", inputs: ["fmtInt","tracks","display"], body: async (fmtInt,tracks,display) => {
+display(await(
+fmtInt(tracks.length)
+))
+}});
+
+define({id: "d89e603d", mode: "inline", inputs: ["genreOrder","display"], body: async (genreOrder,display) => {
+display(await(
+genreOrder.length
+))
+}});
+
+define({id: "0ee90784", inputs: ["genreOrder","html","store","colorOf","invalidation","IntersectionObserver","display"], outputs: ["chips"], body: async (genreOrder,html,store,colorOf,invalidation,IntersectionObserver,display) => {
+const chips = await (() => {
+  // CHANGED (peer feedback: one filter for every chart). The same genre chips appear twice:
+  // inline at the top, and as a floating bar that slides up once you scroll past them.
+  // Both write to the shared store, so every chart on the page follows either one.
+  const genres = genreOrder.slice(0, 8);
+  const makeRow = () => {
+    const box = html`<div class="chips"></div>`;
+    const add = (label, genre, dot) => {
+      const b = html`<button class="chip" type="button">${dot ? html`<i style="background:${dot}"></i>` : ""}${label}</button>`;
+      b.dataset.genre = genre ?? "";
+      b.onclick = () => store.set({ genre: store.get().genre === genre ? null : genre });
+      box.append(b);
+    };
+    add("All genres", null, null);
+    genres.forEach(g => add(g, g, colorOf(g)));
+    return box;
+  };
+  const inline = makeRow();
+  const floating = makeRow();
+  const bar = html`<div class="va va-bar"><span class="va-bar-label">Filter every chart</span>${floating}</div>`;
+  document.body.append(bar);
+  invalidation.then(() => bar.remove());
+
+  const sync = () => [inline, floating].forEach(box => box.querySelectorAll(".chip").forEach(b =>
+    b.setAttribute("aria-pressed", String((b.dataset.genre || null) === store.get().genre))));
+  store.subscribe(p => { if ("genre" in p) sync(); });
+  sync();
+
+  const wrap = html`<div class="va">${inline}</div>`;
+  // show the floating bar only after the inline chips have scrolled off the top of the screen
+  const io = new IntersectionObserver(([e]) => bar.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0));
+  io.observe(wrap);
+  invalidation.then(() => io.disconnect());
+  return wrap;
+})();
+display(chips);
+return {chips};
+}});
+
+define({id: "3a3c62d4", inputs: ["html","features","FEATURE_LABEL","createSunburst","makeRoot","nested","store","FEATURE_HINT","createSongCard","genreMean","norm","colorOf","tracks","display"], outputs: ["sunburst"], body: async (html,features,FEATURE_LABEL,createSunburst,makeRoot,nested,store,FEATURE_HINT,createSongCard,genreMean,norm,colorOf,tracks,display) => {
+const sunburst = await (() => {
+  const select = html`<select>${features.map(f => html`<option value=${f}>${FEATURE_LABEL[f]}</option>`)}</select>`;
+  const legend = html`<div class="legend"></div>`;
+  const mount = html`<div></div>`;
+  const hint = html`<span></span>`;
+  const api = createSunburst({ mount, selectEl: select, legendEl: legend, root: makeRoot(nested, features), features, store });
+  const setHint = () => { hint.textContent = `${FEATURE_LABEL[select.value]}: ${FEATURE_HINT[select.value]}`; };
+  select.addEventListener("change", setHint); setHint();
+
+  // NEW: the song card sits next to the sunburst instead of at the bottom (peer feedback)
+  const cardMount = html`<div class="card"></div>`;
+  createSongCard({ mount: cardMount, features, genreMean, norm, colorOf, store });
+
+  // NEW: Shuffle opens a random song (inside the picked genre, if there is one)
+  const shuffleBtn = html`<button class="btn primary" type="button">🔀 Shuffle a song</button>`;
+  shuffleBtn.onclick = () => {
+    const g = store.get().genre;
+    const pool = g ? tracks.filter(d => d.playlist_genre === g) : tracks;
+    store.set({ song: pool[Math.floor(Math.random() * pool.length)] });
+  };
+
+  // NEW: side by side on wide screens, stacked on narrow ones
+  const node = html`<div class="va">
+    <div class="row"><b>Color arcs by</b> ${select} ${hint}</div>${legend}
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <div style="flex:1 1 520px;min-width:0">${mount}</div>
+      <div style="flex:1 1 300px;min-width:0">${shuffleBtn}<div style="height:10px"></div>${cardMount}</div>
+    </div>
+  </div>`;
+  node.api = api;
+  return node;
+})();
+display(sunburst);
+return {sunburst};
+}});
+
+define({id: "cc5853d0", mode: "inline", inputs: ["findings","display"], body: async (findings,display) => {
+display(await(
+findings.happiest.genre
+))
+}});
+
+define({id: "3948bae1", mode: "inline", inputs: ["findings","display"], body: async (findings,display) => {
+display(await(
+findings.happiest.sub
+))
+}});
+
+define({id: "9fdd213e", mode: "inline", inputs: ["fmt","findings","display"], body: async (fmt,findings,display) => {
+display(await(
+fmt("valence", findings.happiest.valence)
+))
+}});
+
+define({id: "1752c329", mode: "inline", inputs: ["findings","display"], body: async (findings,display) => {
+display(await(
+findings.saddest.genre
+))
+}});
+
+define({id: "7c178c2f", mode: "inline", inputs: ["findings","display"], body: async (findings,display) => {
+display(await(
+findings.saddest.sub
+))
+}});
+
+define({id: "9aa151b2", mode: "inline", inputs: ["fmt","findings","display"], body: async (fmt,findings,display) => {
+display(await(
+fmt("valence", findings.saddest.valence)
+))
+}});
+
+define({id: "2cc1821b", mode: "inline", inputs: ["fmt","findings","display"], body: async (fmt,findings,display) => {
+display(await(
+fmt("valence", findings.libValence)
+))
+}});
+
+define({id: "aad1b2d2", inputs: ["html","createAtlas","tracks","features","colorOf","genreRank","store","display"], outputs: ["atlas"], body: async (html,createAtlas,tracks,features,colorOf,genreRank,store,display) => {
+const atlas = await (function atlas(html,createAtlas,tracks,features,colorOf,genreRank,store)
+{
+  const mount = html`<div></div>`;
+  const legend = html`<div class="legend"></div>`;
+  const tourBtn = html`<button class="btn" type="button">▶ Take a random tour</button>`;
+  const tourCaption = html`<span class="hint"></span>`;
+  createAtlas({ mount, legendEl: legend, tourBtn, tourCaption, tracks, features, colorOf, genreRank, store });
+  return html`<div class="va"><div class="row">${tourBtn} ${tourCaption}</div>${legend}${mount}</div>`;
+}
+)(html,createAtlas,tracks,features,colorOf,genreRank,store);
+display(atlas);
+return {atlas};
+}});
+
+define({id: "8ff6f8f1", mode: "inline", inputs: ["cap","findings","fmt","display"], body: async (cap,findings,fmt,display) => {
+display(await(
+cap(findings.top3.map(d => `${d.genre} averages valence ${fmt("valence", d.valence)} and energy ${fmt("energy", d.energy)}`).join("; "))
+))
+}});
+
+define({id: "9d09bc58", mode: "inline", inputs: ["findings","fmt","display"], body: async (findings,fmt,display) => {
+display(await(
+findings.withinV > findings.rangeV ? `Songs inside one genre spread out more (a typical song sits ${fmt("valence", findings.withinV)} from its genre's average valence) than the three genre averages differ from each other (${fmt("valence", findings.rangeV)}). Genre is a hint about mood, not a rule.` : `On valence these genres really do sit apart: their averages differ by ${fmt("valence", findings.rangeV)}, more than a typical song strays from its own genre (${fmt("valence", findings.withinV)}).`
+))
+}});
+
+define({id: "1d2bb6e8", inputs: ["features","html","genreOrder","store","tracks","artistOf","d3","fmt","titleOf","Plot","colorOf","display"], outputs: ["playlistMaker"], body: async (features,html,genreOrder,store,tracks,artistOf,d3,fmt,titleOf,Plot,colorOf,display) => {
+const playlistMaker = await (() => {
+  // Viz 4 · Match map. A three-question mood quiz: your answers are a point in
+  // energy / valence / danceability space, and the playlist is the songs closest to it.
+  const fields = [
+    ["energy", "🔋 Social battery", "horizontal on the floor", "bouncing off the walls"],
+    ["valence", "🌤️ Emotional weather", "rainy bus window", "toes curling"],
+    ["danceability", "🪩 Make me move", "staring at the ceiling", "club till 4am"]
+  ].filter(([f]) => features.includes(f));
+  // Named vibes: each one is a point in the same space. They're the presets, and the
+  // playlist is titled after whichever vibe sits closest to your answers.
+  const VIBES = [
+    ["🛏️", "3AM Overthinking", { energy: 0.2, valence: 0.2, danceability: 0.35 }],
+    ["💔", "Situationship Slow Dance", { energy: 0.35, valence: 0.3, danceability: 0.6 }],
+    ["☁️", "Soft Launch Morning", { energy: 0.35, valence: 0.7, danceability: 0.55 }],
+    ["💅", "Hot Girl Walk", { energy: 0.7, valence: 0.75, danceability: 0.75 }],
+    ["🪩", "Main Character Energy", { energy: 0.8, valence: 0.85, danceability: 0.85 }],
+    ["🦹", "Villain Era", { energy: 0.85, valence: 0.2, danceability: 0.55 }],
+    ["🏋️", "Gym Delulu Arc", { energy: 0.95, valence: 0.5, danceability: 0.7 }]
+  ];
+  const want = Object.fromEntries(fields.map(([f]) => [f, 0.5]));
+  const sliders = {};
+  const genreSel = html`<select><option value="">any genre</option>${genreOrder.map(g => html`<option value=${g}>${g}</option>`)}</select>`;
+  const out = html`<div></div>`;
+  const summary = html`<p class="hint"></p>`;
+
+  const rows = fields.map(([f, q, lo, hi]) => {
+    const input = html`<input type="range" min="0" max="1" step="0.05" value="0.5">`;
+    sliders[f] = input;
+    input.oninput = () => { want[f] = +input.value; };
+    input.onchange = () => build();
+    return html`<label><span class="q"><b>${q}</b><small>${f}</small></span>${input}<span class="ends">${lo} ← → ${hi}</span></label>`;
+  });
+  const presetRow = html`<div class="presets">${VIBES.map(([emoji, name, v]) => {
+    const b = html`<button class="chip" type="button">${emoji} ${name}</button>`;
+    b.onclick = () => { for (const f of Object.keys(sliders)) { sliders[f].value = v[f]; want[f] = v[f]; } build(); };
+    return b;
+  })}</div>`;
+  const shuffle = html`<button class="btn" type="button">🔀 Shuffle</button>`;
+  const copy = html`<button class="btn" type="button">Copy list</button>`;
+  shuffle.onclick = () => build(true);
+  // the dropdown sets the page-wide genre, so the chips and every chart follow it too
+  genreSel.onchange = () => store.set({ genre: genreSel.value || null });
+
+  let current = [], title = "";
+  function build(randomize = false) {
+    const g = genreSel.value;
+    const pool = tracks.filter(d => fields.every(([f]) => Number.isFinite(d[f])) && (!g || d.playlist_genre === g));
+    const ranked = pool.map(d => ({ d, dist: Math.hypot(...fields.map(([f]) => d[f] - want[f])) })).sort((a, b) => a.dist - b.dist);
+    // at most two songs per artist, so one artist can't take over the list
+    const perArtist = new Map(), kept = [];
+    for (const r of ranked) {
+      const a = artistOf(r.d), n = perArtist.get(a) || 0;
+      if (n >= 2) continue;
+      perArtist.set(a, n + 1); kept.push(r);
+      if (kept.length >= (randomize ? 30 : 10)) break;
+    }
+    current = randomize ? d3.shuffle(kept.slice()).slice(0, 10).sort((a, b) => a.dist - b.dist) : kept;
+
+    // name the playlist after the closest vibe
+    const [emoji, name] = d3.least(VIBES, ([, , v]) => Math.hypot(...fields.map(([f]) => v[f] - want[f])));
+    title = `${emoji} ${name}`;
+    const head = html`<div class="pl-head"><div class="pl-cover">${emoji}</div><div>
+      <div class="pl-eyebrow">Your playlist</div><div class="pl-title">${name}</div>
+      <div class="hint">10 songs · ${g || "every genre"} · made from your mood</div></div></div>`;
+
+    const maxDist = Math.sqrt(fields.length);
+    const mine = fields.map(([f]) => `${f} ${fmt(f, d3.mean(current, r => r.d[f]))}`).join(" · ");
+    const lib = fields.map(([f]) => `${f} ${fmt(f, d3.mean(tracks, d => d[f]))}`).join(" · ");
+    summary.textContent = `Your playlist averages ${mine}. The whole library averages ${lib}. Click a song to open its card.`;
+    const list = html`<ol class="pl">${current.map(({ d, dist }) => {
+      const li = html`<li><span><div class="t">${titleOf(d)}</div><div class="s">${artistOf(d)} · ${d.playlist_genre} › ${d.playlist_subgenre}</div></span><span class="m">${Math.round(100 * (1 - dist / maxDist))}% match</span></li>`;
+      li.onclick = () => store.set({ song: d });
+      return li;
+    })}</ol>`;
+
+    // Viz 4 · Match map: your answers are the star; lines run to the 10 songs it picked
+    const target = { valence: want.valence, energy: want.energy };
+    const chart = Plot.plot({
+      width: 380, height: 330, marginLeft: 44, marginBottom: 40, inset: 6,
+      style: "background: transparent; color: #b3b3b3; font-size: 12px; font-family: Figtree, system-ui, sans-serif; --plot-background: #282828;",
+      x: { domain: [0, 1], label: "Valence (happier) →" },
+      y: { domain: [0, 1], label: "↑ Energy" },
+      marks: [
+        Plot.dot(pool, { x: "valence", y: "energy", r: 1.6, fill: "#535353" }),
+        Plot.link(current, { x1: () => target.valence, y1: () => target.energy, x2: r => r.d.valence, y2: r => r.d.energy, stroke: "#CDF564", strokeOpacity: 0.55 }),
+        Plot.dot(current, { x: r => r.d.valence, y: r => r.d.energy, r: 6, fill: r => colorOf(r.d.playlist_genre), stroke: "#121212",
+          title: r => `${titleOf(r.d)}\n${artistOf(r.d)} · ${r.d.playlist_genre}`, tip: true }),
+        Plot.dot([target], { x: "valence", y: "energy", r: 9, symbol: "star", fill: "#CDF564" })
+      ]
+    });
+    chart.style.maxWidth = "100%"; chart.style.height = "auto"; // shrink to fit narrow screens instead of getting cut off
+    out.replaceChildren(head, summary, html`<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <div style="flex:1 1 420px;min-width:0">${list}</div>
+      <div style="flex:1 1 340px;min-width:0"><div class="hint"><b>Viz 4 · Match map.</b> ★ = your answers. Lines run to the 10 closest songs. Danceability is the hidden third axis.</div>${chart}</div>
+    </div>`);
+  }
+  copy.onclick = async () => {
+    const text = `${title}\n` + current.map((r, i) => `${i + 1}. ${titleOf(r.d)} - ${artistOf(r.d)}`).join("\n");
+    try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; setTimeout(() => (copy.textContent = "Copy list"), 1500); } catch (e) { copy.textContent = "Copy not allowed here"; }
+  };
+
+  // chips, sunburst and this dropdown share one genre
+  store.subscribe(p => {
+    if (!("genre" in p)) return;
+    genreSel.value = p.genre ?? "";
+    build();
+  });
+
+  genreSel.value = store.get().genre ?? "";
+  build();
+  return html`<div class="va"><div class="mood">
+    <div><b>Pick a vibe</b> <span class="hint">or move the sliders to build your own.</span></div>
+    ${presetRow}${rows}
+    <div class="row">Genre: ${genreSel} ${shuffle} ${copy}</div>
+  </div>${out}</div>`;
+})();
+display(playlistMaker);
+return {playlistMaker};
+}});
+
+define({id: "4aa6149b", mode: "inline", inputs: ["fmt","findings","display"], body: async (fmt,findings,display) => {
+display(await(
+fmt("valence", findings.withinV)
+))
+}});
+
+define({id: "0de944f7", mode: "inline", inputs: ["fmt","findings","display"], body: async (fmt,findings,display) => {
+display(await(
+fmt("valence", findings.rangeV)
+))
+}});
+
+define({id: "ea816090", mode: "inline", inputs: ["fmtInt","raw","display"], body: async (fmtInt,raw,display) => {
+display(await(
+fmtInt(raw.length)
+))
+}});
+
+define({id: "acd071c8-1", mode: "inline", inputs: ["fmtInt","tracks","display"], body: async (fmtInt,tracks,display) => {
+display(await(
+fmtInt(tracks.length)
+))
+}});
+
+define({id: "d89e603d-1", mode: "inline", inputs: ["genreOrder","display"], body: async (genreOrder,display) => {
+display(await(
+genreOrder.length
+))
+}});
+
+define({id: "867b224c", outputs: ["cap"], body: () => {
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+return {cap};
+}});
+
+define({id: "354b31a0", outputs: ["store"], body: async () => {
+const store = await (function store()
+{
+  const state = { genre: null, song: null };
+  const listeners = new Set();
+  return {
+    get: () => state,
+    set(patch) {
+      const changed = {};
+      for (const k of Object.keys(patch)) if (state[k] !== patch[k]) changed[k] = patch[k];
+      if (!Object.keys(changed).length) return;
+      Object.assign(state, changed);
+      listeners.forEach(fn => fn(changed));
+    },
+    subscribe(fn) { listeners.add(fn); }
+  };
+}
+)();
+return {store};
+}});
+
+define({id: "dfeddece", inputs: ["html","invalidation"], outputs: ["tipEl"], body: async (html,invalidation) => {
+const tipEl = await (function tipEl(html,invalidation)
+{
+  const el = html`<div class="va-tip"></div>`;
+  document.body.append(el);
+  invalidation.then(() => el.remove());
+  return el;
+}
+)(html,invalidation);
+return {tipEl};
+}});
+
+define({id: "cba9cae5", inputs: ["tipEl"], outputs: ["tip"], body: (tipEl) => {
+const tip = (
+{
+  show(h, ev) { tipEl.innerHTML = h; tipEl.style.display = "block"; this.move(ev); },
+  move(ev) {
+    const pad = 14, r = tipEl.getBoundingClientRect();
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    if (x + r.width > window.innerWidth - 8) x = ev.clientX - r.width - pad;
+    if (y + r.height > window.innerHeight - 8) y = ev.clientY - r.height - pad;
+    tipEl.style.left = Math.max(8, x) + "px"; tipEl.style.top = Math.max(8, y) + "px";
+  },
+  hide() { tipEl.style.display = "none"; }
+}
+);
+return {tip};
+}});
+
+define({id: "faa46ed7", outputs: ["esc"], body: () => {
+const esc = (
+s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))
+);
+return {esc};
+}});
+
+define({id: "43267d3a", inputs: ["FEATURE_LABEL","fmt"], outputs: ["featureGrid"], body: (FEATURE_LABEL,fmt) => {
+const featureGrid = (
+(getValue, features, bold) => `<div class="tip-grid">${features.map(f =>
+  `<span class="${f === bold ? "b" : ""}">${FEATURE_LABEL[f]}</span><span class="${f === bold ? "b" : ""}">${fmt(f, getValue(f))}</span>`
+).join("")}</div>`
+);
+return {featureGrid};
+}});
+
+define({id: "b9337665", outputs: ["FEATURES"], body: () => {
+const FEATURES = (
+[
+  "energy", "valence", "danceability", "acousticness", "loudness",
+  "tempo", "speechiness", "liveness", "instrumentalness"]
+);
+return {FEATURES};
+}});
+
+define({id: "36abe294", outputs: ["FEATURE_LABEL"], body: () => {
+const FEATURE_LABEL = (
+{
+  energy: "Energy", valence: "Valence", danceability: "Danceability",
+  acousticness: "Acousticness", loudness: "Loudness", tempo: "Tempo",
+  speechiness: "Speechiness", liveness: "Liveness", instrumentalness: "Instrumentalness"}
+);
+return {FEATURE_LABEL};
+}});
+
+define({id: "e9da85b2", outputs: ["FEATURE_HINT"], body: () => {
+const FEATURE_HINT = (
+{
+  energy: "how intense and active a song feels",
+  valence: "how positive or happy it sounds",
+  danceability: "how suitable it is for dancing",
+  acousticness: "how acoustic (rather than electronic) it is",
+  loudness: "overall volume, in decibels",
+  tempo: "speed, in beats per minute",
+  speechiness: "how much spoken word it contains",
+  liveness: "how likely it was recorded live",
+  instrumentalness: "how likely it has no vocals"}
+);
+return {FEATURE_HINT};
+}});
+
+define({id: "57a09f1c", outputs: ["SERIES"], body: () => {
+const SERIES = ["#1DB954", "#FF4FA3", "#3D8BFF", "#FF8A3D", "#CDF564", "#9B5CF6", "#2DD4BF", "#F5C542"];
+return {SERIES};
+}});
+
+define({id: "49ed67d4", outputs: ["OTHER"], body: () => {
+const OTHER = "#535353";
+return {OTHER};
+}});
+
+define({id: "b7943639", outputs: ["RAMP"], body: () => {
+const RAMP = ["#3b1f6b", "#5b2d94", "#3d6fb6", "#1f9d8b", "#1DB954", "#8fdc5a", "#CDF564"];
+return {RAMP};
+}});
+
+define({id: "7c36c92d", inputs: ["d3"], outputs: ["fmtInt"], body: (d3) => {
+const fmtInt = (
+d3.format(",d")
+);
+return {fmtInt};
+}});
+
+define({id: "3f62c721", outputs: ["fmt"], body: () => {
+const fmt = (
+(f, v) => {
+  if (!Number.isFinite(v)) return "n/a";
+  if (f === "tempo") return v.toFixed(0);
+  if (f === "loudness") return v.toFixed(1);
+  return v.toFixed(2);
+}
+);
+return {fmt};
+}});
+
+define({id: "af8972fe", outputs: ["titleOf"], body: () => {
+const titleOf = (
+t => t.track_name || "Untitled"
+);
+return {titleOf};
+}});
+
+define({id: "03fa737a", outputs: ["artistOf"], body: () => {
+const artistOf = (
+t => t.track_artist || "Unknown artist"
+);
+return {artistOf};
+}});
+
+define({id: "e3a24a52", outputs: ["shorten"], body: () => {
+const shorten = (
+(s, n) => (s && s.length > n ? s.slice(0, n - 1) + "…" : s)
+);
+return {shorten};
+}});
+
+define({id: "5e803aa6", inputs: ["FileAttachment"], outputs: ["raw"], body: (FileAttachment) => {
+const raw = FileAttachment("./high_popularity_spotify_data.csv").csv();
+return {raw};
+}});
+
+define({id: "7ce90a01", inputs: ["raw","FEATURES"], outputs: ["tracks"], body: async (raw,FEATURES) => {
+const tracks = await (() => {
+  const rows = raw.map(d => {                       // CHANGED: was [...raw[0], ...raw[1]]
+    for (const f of FEATURES) d[f] = d[f] === "" || d[f] == null ? NaN : +d[f];
+    return d;
+  }).filter(d => d.playlist_genre && d.playlist_subgenre);
+  const seen = new Map();                           // one row per song: the same song can sit on several playlists
+  for (const d of rows) {
+    const key = d.track_id || `${d.track_name}|${d.track_artist}`;
+    if (!seen.has(key)) seen.set(key, d);
+  }
+  return Array.from(seen.values());
+})();
+return {tracks};
+}});
+
+define({id: "56ab638b", inputs: ["FEATURES","tracks"], outputs: ["features"], body: (FEATURES,tracks) => {
+const features = (
+FEATURES.filter(f => tracks.some(d => Number.isFinite(d[f])))
+);
+return {features};
+}});
+
+define({id: "8ce12e3b", inputs: ["d3","tracks"], outputs: ["genreOrder"], body: (d3,tracks) => {
+const genreOrder = (
+d3.groupSort(tracks, v => -v.length, d => d.playlist_genre)
+);
+return {genreOrder};
+}});
+
+define({id: "367aa074", inputs: ["genreOrder"], outputs: ["genreRank"], body: (genreOrder) => {
+const genreRank = (
+new Map(genreOrder.map((g, i) => [g, i]))
+);
+return {genreRank};
+}});
+
+define({id: "5e9105f1", inputs: ["genreRank","SERIES","OTHER"], outputs: ["colorOf"], body: (genreRank,SERIES,OTHER) => {
+const colorOf = (
+g => (genreRank.get(g) < SERIES.length ? SERIES[genreRank.get(g)] : OTHER)
+);
+return {colorOf};
+}});
+
+define({id: "d90d2348", inputs: ["d3","tracks","features"], outputs: ["genreMean"], body: (d3,tracks,features) => {
+const genreMean = (
+new Map(d3.rollup(tracks, v => Object.fromEntries(features.map(f => [f, d3.mean(v, d => d[f])])), d => d.playlist_genre))
+);
+return {genreMean};
+}});
+
+define({id: "67e8ebbe", inputs: ["features","tracks","d3"], outputs: ["norm"], body: (features,tracks,d3) => {
+const norm = (
+Object.fromEntries(features.map(f => {
+  const vals = tracks.map(d => d[f]).filter(Number.isFinite).sort(d3.ascending);
+  return [f, d3.scaleLinear([d3.quantile(vals, 0.01), d3.quantile(vals, 0.99)], [0, 1]).clamp(true)];
+}))
+);
+return {norm};
+}});
+
+define({id: "e3094a62", inputs: ["d3","tracks","artistOf","titleOf"], outputs: ["nested"], body: async (d3,tracks,artistOf,titleOf) => {
+const nested = await (function nested(d3,tracks,artistOf,titleOf)
+{
+  const grouped = d3.group(tracks, d => d.playlist_genre, d => d.playlist_subgenre, artistOf);
+  return {
+    name: "All songs",
+    children: Array.from(grouped, ([g, subs]) => ({
+      name: g,
+      children: Array.from(subs, ([s, arts]) => ({
+        name: s,
+        children: Array.from(arts, ([a, ts]) => ({
+          name: a,
+          children: ts.map(t => ({ name: titleOf(t), track: t }))
+        }))
+      }))
+    }))
+  };
+}
+)(d3,tracks,artistOf,titleOf);
+return {nested};
+}});
+
+define({id: "2c2f1ad3", inputs: ["d3"], outputs: ["makeRoot"], body: (d3) => {
+const makeRoot = (
+(nested, features) => {
+  const root = d3.hierarchy(nested).sum(d => (d.track ? 1 : 0)).sort((a, b) => b.value - a.value);
+  root.eachAfter(d => {
+    d.sums = {}; d.ns = {};
+    for (const f of features) {
+      if (!d.children) {
+        const v = d.data.track[f];
+        d.sums[f] = Number.isFinite(v) ? v : 0;
+        d.ns[f] = Number.isFinite(v) ? 1 : 0;
+      } else {
+        d.sums[f] = d3.sum(d.children, c => c.sums[f]);
+        d.ns[f] = d3.sum(d.children, c => c.ns[f]);
+      }
+    }
+  });
+  return root;
+}
+);
+return {makeRoot};
+}});
+
+define({id: "31c8182a", outputs: ["avg"], body: () => {
+const avg = (
+(d, f) => (d.ns[f] ? d.sums[f] / d.ns[f] : NaN)
+);
+return {avg};
+}});
+
+define({id: "7e624169", outputs: ["genreOf"], body: () => {
+const genreOf = (
+d => (d.depth === 0 ? null : d.ancestors().find(a => a.depth === 1).data.name)
+);
+return {genreOf};
+}});
+
+define({id: "bab6fb5f", inputs: ["d3","tracks","genreOrder"], outputs: ["findings"], body: async (d3,tracks,genreOrder) => {
+const findings = await (() => {
+  // happiest and darkest subgenre by average valence (subgenres with at least 15 songs)
+  const subs = d3.rollups(tracks, v => ({ n: v.length, valence: d3.mean(v, d => d.valence) }), d => d.playlist_genre, d => d.playlist_subgenre)
+    .flatMap(([genre, ss]) => ss.map(([sub, o]) => ({ genre, sub, ...o })))
+    .filter(d => Number.isFinite(d.valence));
+  const big = subs.filter(d => d.n >= 15);
+  const pool = big.length >= 2 ? big : subs;
+  // the three biggest genres: their averages, and how far a typical song strays from its genre's average
+  const top3 = genreOrder.slice(0, 3).map(genre => {
+    const v = tracks.filter(d => d.playlist_genre === genre);
+    return { genre, n: v.length,
+      valence: d3.mean(v, d => d.valence), energy: d3.mean(v, d => d.energy),
+      spreadV: d3.deviation(v, d => d.valence) };
+  });
+  return {
+    libValence: d3.mean(tracks, d => d.valence),
+    happiest: d3.greatest(pool, d => d.valence),
+    saddest: d3.least(pool, d => d.valence),
+    top3,
+    rangeV: d3.max(top3, d => d.valence) - d3.min(top3, d => d.valence),
+    withinV: d3.mean(top3, d => d.spreadV)
+  };
+})();
+return {findings};
+}});
+
+define({id: "8515738a", inputs: ["d3","RAMP","avg","OTHER","tip","shorten","fmtInt","fmt","genreOf","esc","titleOf","artistOf","featureGrid","FEATURE_LABEL","Event"], outputs: ["createSunburst"], body: (d3,RAMP,avg,OTHER,tip,shorten,fmtInt,fmt,genreOf,esc,titleOf,artistOf,featureGrid,FEATURE_LABEL,Event) => {
+const createSunburst = function createSunburst({ mount, selectEl, legendEl, root, features, store }) {
+  const width = 860;
+  const R = width / 8; // center circle plus three visible rings
+
+  d3.partition().size([2 * Math.PI, root.height + 1])(root);
+  root.each(d => (d.current = d));
+
+  const ramp = d3.piecewise(d3.interpolateRgb, RAMP);
+  let feature = features.includes("valence") ? "valence" : features[0];
+
+  function makeColor() {
+    const vals = root.descendants().slice(1).map(d => avg(d, feature)).filter(Number.isFinite).sort(d3.ascending);
+    return d3.scaleSequential(ramp).domain([d3.quantile(vals, 0.05), d3.quantile(vals, 0.95)]).clamp(true);
+  }
+  let color = makeColor();
+  const fill = d => (Number.isFinite(avg(d, feature)) ? color(avg(d, feature)) : OTHER);
+  const ink = c => (d3.lab(c).l > 62 ? "#121212" : "#ffffff"); // dark text on bright arcs, white on dark ones
+
+  const arc = d3.arc()
+    .startAngle(d => d.x0).endAngle(d => d.x1)
+    .padAngle(d => Math.min((d.x1 - d.x0) / 2, 0.005)).padRadius(R * 1.5)
+    .innerRadius(d => d.y0 * R).outerRadius(d => Math.max(d.y0 * R, d.y1 * R - 1));
+
+  const arcVisible = d => d.y1 <= 4 && d.y0 >= 1 && d.x1 > d.x0;
+  const labelVisible = d => d.y1 <= 4 && d.y0 >= 1 && (d.y1 - d.y0) * (d.x1 - d.x0) > 0.03;
+  const labelTransform = d => {
+    const x = (((d.x0 + d.x1) / 2) * 180) / Math.PI;
+    const y = ((d.y0 + d.y1) / 2) * R;
+    return `rotate(${x - 90}) translate(${y},0) rotate(${x < 180 ? 0 : 180})`;
+  };
+
+  const svg = d3.create("svg")
+    .attr("viewBox", [-width / 2, -width / 2, width, width])
+    .attr("role", "img")
+    .attr("aria-label", "Zoomable sunburst of genres, subgenres, artists and songs, colored by an audio feature")
+    .style("font", "11px Figtree, system-ui, sans-serif")
+    .style("max-width", "100%").style("height", "auto");
+
+  const nodes = root.descendants().slice(1);
+  const path = svg.append("g").selectAll("path").data(nodes).join("path")
+    .attr("fill", fill)
+    .attr("fill-opacity", d => (arcVisible(d.current) ? 1 : 0))
+    .attr("pointer-events", d => (arcVisible(d.current) ? "auto" : "none"))
+    .attr("d", d => arc(d.current))
+    .style("cursor", "pointer")
+    .on("click", clicked)
+    .on("mouseenter", (e, d) => tip.show(tipHtml(d), e))
+    .on("mousemove", e => tip.move(e))
+    .on("mouseleave", () => tip.hide());
+
+  const label = svg.append("g").attr("pointer-events", "none").attr("text-anchor", "middle")
+    .style("user-select", "none").selectAll("text").data(nodes).join("text")
+    .attr("dy", "0.35em")
+    .attr("fill", d => ink(fill(d)))
+    .attr("fill-opacity", d => +labelVisible(d.current))
+    .attr("transform", d => labelTransform(d.current))
+    .text(d => shorten(d.data.name, d.depth >= 4 ? 22 : 18));
+
+  const parentCircle = svg.append("circle").datum(root).attr("r", R)
+    .attr("fill", "none").attr("pointer-events", "all").style("cursor", "pointer").on("click", clicked);
+
+  const center = svg.append("g").attr("pointer-events", "none").attr("text-anchor", "middle");
+  const c1 = center.append("text").attr("y", -24).style("font", "800 18px Figtree, system-ui, sans-serif").attr("fill", "#ffffff");
+  const c2 = center.append("text").attr("y", -3).style("font", "12px system-ui, sans-serif").attr("fill", "#b3b3b3");
+  const c3 = center.append("text").attr("y", 14).style("font", "12px system-ui, sans-serif").attr("fill", "#b3b3b3");
+  const c4 = center.append("text").attr("y", 38).style("font", "10px system-ui, sans-serif").attr("fill", "#727272");
+
+  let focus = root;
+
+  function updateCenter(p) {
+    c1.text(shorten(p.data.name, 18));
+    c2.text(`${fmtInt(p.value)} ${p.value === 1 ? "song" : "songs"}`);
+    c3.text(`avg ${feature} ${fmt(feature, avg(p, feature))}`);
+    c4.text(p === root ? "click an arc to zoom in" : "click here to zoom out");
+  }
+
+  function zoom(p, slow) {
+    focus = p;
+    parentCircle.datum(p.parent || root);
+    root.each(d => (d.target = {
+      x0: Math.max(0, Math.min(1, (d.x0 - p.x0) / (p.x1 - p.x0))) * 2 * Math.PI,
+      x1: Math.max(0, Math.min(1, (d.x1 - p.x0) / (p.x1 - p.x0))) * 2 * Math.PI,
+      y0: Math.max(0, d.y0 - p.depth),
+      y1: Math.max(0, d.y1 - p.depth)
+    }));
+    const t = svg.transition().duration(slow ? 7500 : 750);
+    path.transition(t)
+      .tween("data", d => { const i = d3.interpolate(d.current, d.target); return k => (d.current = i(k)); })
+      .filter(function (d) { return +this.getAttribute("fill-opacity") || arcVisible(d.target); })
+      .attr("fill-opacity", d => (arcVisible(d.target) ? 1 : 0))
+      .attr("pointer-events", d => (arcVisible(d.target) ? "auto" : "none"))
+      .attrTween("d", d => () => arc(d.current));
+    label.filter(function (d) { return +this.getAttribute("fill-opacity") || labelVisible(d.target); })
+      .transition(t)
+      .attr("fill-opacity", d => +labelVisible(d.target))
+      .attrTween("transform", d => () => labelTransform(d.current));
+    updateCenter(p);
+  }
+
+  function clicked(event, p) {
+    tip.hide();
+    if (!p.children) { store.set({ song: p.data.track }); return; } // a song: open the song card
+    zoom(p, event.altKey);
+    store.set({ genre: genreOf(p) });
+  }
+
+  function tipHtml(d) {
+    if (!d.children) {
+      const t = d.data.track;
+      return `<div class="tip-title">${esc(titleOf(t))}</div><div class="tip-sub">${esc(artistOf(t))} · ${esc(t.playlist_genre)} › ${esc(t.playlist_subgenre)}</div>` +
+        featureGrid(f => t[f], features, feature) + `<div class="tip-note">click to compare with its genre</div>`;
+    }
+    const path = d.ancestors().map(a => a.data.name).reverse().slice(1).join(" › ");
+    const parentName = d.parent === root ? "the library" : d.parent.data.name;
+    const lines = [`${fmtInt(d.value)} ${d.value === 1 ? "song" : "songs"} · ${d3.format(".0%")(d.value / d.parent.value)} of ${esc(parentName)}`];
+    const top = d.children[0];
+    if (d.depth === 1) lines.push(`biggest subgenre: ${esc(top.data.name)} (${fmtInt(top.value)})`);
+    if (d.depth === 2) lines.push(`biggest artist: ${esc(top.data.name)} (${fmtInt(top.value)})`);
+    if (d.depth === 3) lines.push(`songs: ${d.children.slice(0, 3).map(c => esc(shorten(c.data.name, 26))).join(", ")}${d.children.length > 3 ? "…" : ""}`);
+    return `<div class="tip-title">${esc(path)}</div><div class="tip-sub">${lines.join("<br>")}</div>` +
+      featureGrid(f => avg(d, f), features, feature) + `<div class="tip-note">group averages</div>`;
+  }
+
+  function updateLegend() {
+    const lo = color.domain()[0], hi = color.domain()[1];
+    legendEl.innerHTML = `<span>${fmt(feature, lo)}</span><div class="ramp" style="background:linear-gradient(to right,${RAMP.join(",")})"></div><span>${fmt(feature, hi)}</span>` +
+      `<span class="legend-note">average ${feature} (purple = low, lime = high)</span>`;
+  }
+
+  // controls
+  selectEl.innerHTML = features.map(f => `<option value="${f}">${FEATURE_LABEL[f]}</option>`).join("");
+  selectEl.value = feature;
+  selectEl.addEventListener("change", () => {
+    feature = selectEl.value;
+    color = makeColor();
+    path.transition().duration(500).attr("fill", fill);
+    label.attr("fill", d => ink(fill(d)));
+    updateCenter(focus);
+    updateLegend();
+  });
+
+  // react to other charts
+  store.subscribe(patch => {
+    if (!("genre" in patch)) return;
+    if (patch.genre === genreOf(focus)) return;
+    const node = patch.genre ? root.children.find(c => c.data.name === patch.genre) : root;
+    if (node) zoom(node, false);
+  });
+
+  updateCenter(root);
+  updateLegend();
+  mount.replaceChildren(svg.node());
+
+  return {
+    focusPath(names) {
+      let n = root;
+      for (const name of names) { n = n.children && n.children.find(c => c.data.name === name); if (!n) return false; }
+      zoom(n, false);
+      store.set({ genre: genreOf(n) });
+      return true;
+    },
+    setFeature(f) { selectEl.value = f; selectEl.dispatchEvent(new Event("change")); }
+  };
+};
+return {createSunburst};
+}});
+
+define({id: "bbd7dc0e", inputs: ["OTHER","d3","shorten","titleOf","artistOf","tip","esc","featureGrid"], outputs: ["createAtlas"], body: (OTHER,d3,shorten,titleOf,artistOf,tip,esc,featureGrid) => {
+const createAtlas = function createAtlas({ mount, legendEl, tourBtn, tourCaption, tracks, features, colorOf, genreRank, store }) {
+  const width = 928, height = 600;
+  const margin = { top: 20, right: 20, bottom: 50, left: 60 };
+  const plot = [[margin.left, margin.top], [width - margin.right, height - margin.bottom]];
+  const TOP = 3; // CHANGED: only the three biggest genres are drawn unless a genre is picked (peer feedback: too busy)
+
+  const isTop = g => genreRank.get(g) < TOP;
+  const visible = d => { const g = store.get().genre; return g ? d.playlist_genre === g : isTop(d.playlist_genre); };
+  const fill = d => (colorOf(d.playlist_genre) === OTHER ? "#b3b3b3" : colorOf(d.playlist_genre));
+
+  const x = d3.scaleLinear([0, 1], [margin.left, width - margin.right]);
+  const y = d3.scaleLinear([0, 1], [height - margin.bottom, margin.top]);
+
+  const data = tracks.filter(d => Number.isFinite(d.valence) && Number.isFinite(d.energy));
+  const tipFeatures = ["tempo", "danceability", "acousticness", "speechiness"].filter(f => features.includes(f));
+
+  const svg = d3.create("svg")
+    .attr("viewBox", [0, 0, width, height])
+    .attr("role", "img")
+    .attr("aria-label", "Scatterplot of songs: valence on the horizontal axis, energy on the vertical axis")
+    .style("max-width", "100%").style("height", "auto").style("font", "12px Figtree, system-ui, sans-serif").style("color", "#b3b3b3"); // CHANGED: axes read on dark
+
+  svg.append("defs").append("clipPath").attr("id", "atlas-clip").append("rect")
+    .attr("x", margin.left).attr("y", margin.top)
+    .attr("width", width - margin.left - margin.right).attr("height", height - margin.top - margin.bottom);
+
+  const xAxis = (g, s) => g.attr("transform", `translate(0,${height - margin.bottom})`)
+    .call(d3.axisBottom(s).ticks(8)).call(g => g.select(".domain").remove());
+  const yAxis = (g, s) => g.attr("transform", `translate(${margin.left},0)`)
+    .call(d3.axisLeft(s).ticks(8)).call(g => g.select(".domain").remove());
+  const gx = svg.append("g").call(xAxis, x);
+  const gy = svg.append("g").call(yAxis, y);
+
+  svg.append("text").attr("x", width / 2).attr("y", height - 10).attr("text-anchor", "middle").attr("fill", "#b3b3b3")
+    .text("Valence (how positive it sounds) →");
+  svg.append("text").attr("transform", "rotate(-90)").attr("x", -height / 2).attr("y", 16).attr("text-anchor", "middle").attr("fill", "#b3b3b3")
+    .text("↑ Energy (how intense it feels)");
+
+  let touring = false;
+  let current = d3.zoomIdentity;
+
+  const showCaption = d => { tourCaption.textContent = `${shorten(titleOf(d), 40)} · ${shorten(artistOf(d), 32)} · ${d.playlist_genre} › ${d.playlist_subgenre}`; };
+
+  const transformFor = d => {
+    const k = 6;
+    const raw = d3.zoomIdentity
+      .translate((plot[0][0] + plot[1][0]) / 2, (plot[0][1] + plot[1][1]) / 2)
+      .scale(k).translate(-x(d.valence), -y(d.energy));
+    return zoom.constrain()(raw, plot, plot); // keeps the view inside the chart
+  };
+
+  function stopTour() { touring = false; tourBtn.textContent = "▶ Take a random tour"; }
+  function nextStop() {
+    if (!touring) return;
+    const pool = data.filter(visible); // CHANGED: the tour only visits songs you can see
+    if (!pool.length) { stopTour(); return; }
+    const d = pool[Math.floor(Math.random() * pool.length)];
+    svg.transition().duration(1800).call(zoom.transform, transformFor(d))
+      .on("end", () => { showCaption(d); store.set({ song: d }); setTimeout(nextStop, 2200); })
+      .on("interrupt", stopTour);
+  }
+  tourBtn.addEventListener("click", () => {
+    if (touring) { stopTour(); return; }
+    touring = true; tourBtn.textContent = "■ Stop the tour"; nextStop();
+  });
+
+  svg.append("rect").attr("x", margin.left).attr("y", margin.top)
+    .attr("width", width - margin.left - margin.right).attr("height", height - margin.top - margin.bottom)
+    .attr("fill", "#181818").attr("stroke", "#2a2a2a").style("cursor", "zoom-out").lower()
+    .on("click", () => { stopTour(); tourCaption.textContent = ""; svg.transition().duration(750).call(zoom.transform, d3.zoomIdentity); });
+
+  const layer = svg.append("g").attr("clip-path", "url(#atlas-clip)");
+  const dots = layer.selectAll("circle").data(data).join("circle")
+    .attr("cx", d => x(d.valence)).attr("cy", d => y(d.energy)).attr("r", 3.4)
+    .attr("fill", fill).attr("fill-opacity", 0.85)
+    .attr("display", d => (visible(d) ? null : "none"))
+    .style("cursor", "zoom-in")
+    .on("mouseenter", (e, d) => tip.show(
+      `<div class="tip-title">${esc(titleOf(d))}</div><div class="tip-sub">${esc(artistOf(d))} · ${esc(d.playlist_genre)} › ${esc(d.playlist_subgenre)}</div>` +
+      featureGrid(f => d[f], tipFeatures) + `<div class="tip-note">click to zoom and open its card</div>`, e))
+    .on("mousemove", e => tip.move(e))
+    .on("mouseleave", () => tip.hide())
+    .on("click", (event, d) => {
+      event.stopPropagation(); tip.hide(); stopTour(); showCaption(d); store.set({ song: d });
+      svg.transition().duration(event.altKey ? 7500 : 900).call(zoom.transform, transformFor(d));
+    });
+
+  const ring = layer.append("circle").attr("r", 8).attr("fill", "none").attr("stroke", "#ffffff").attr("stroke-width", 2)
+    .attr("pointer-events", "none").attr("display", "none");
+  function placeRing() {
+    const s = store.get().song;
+    if (!s || !Number.isFinite(s.valence) || !Number.isFinite(s.energy)) { ring.attr("display", "none"); return; }
+    ring.attr("display", null).attr("cx", current.applyX(x(s.valence))).attr("cy", current.applyY(y(s.energy)));
+  }
+
+  const zoom = d3.zoom().scaleExtent([1, 40]).extent(plot).translateExtent(plot)
+    .filter(event => !event.button && event.type !== "wheel" && event.type !== "dblclick")
+    .on("zoom", event => {
+      current = event.transform;
+      const zx = current.rescaleX(x), zy = current.rescaleY(y);
+      dots.attr("cx", d => zx(d.valence)).attr("cy", d => zy(d.energy));
+      gx.call(xAxis, zx); gy.call(yAxis, zy);
+      placeRing();
+    });
+  svg.call(zoom);
+
+  // NEW: the legend names exactly what is on screen
+  function updateLegend() {
+    const g = store.get().genre;
+    const shown = g ? [g] : [...genreRank].filter(([, r]) => r < TOP).sort((a, b) => a[1] - b[1]).map(([name]) => name);
+    const n = data.filter(visible).length;
+    legendEl.innerHTML = shown.map(s => `<span class="key"><i style="background:${fill({ playlist_genre: s })}"></i>${esc(s)}</span>`).join("") +
+      `<span class="hint">${n} songs${g ? "" : " · the three biggest genres; pick a genre in the bar to switch"}</span>`;
+  }
+
+  store.subscribe(patch => {
+    if ("genre" in patch) {
+      dots.attr("display", d => (visible(d) ? null : "none")); // CHANGED: hide instead of fade
+      updateLegend();
+    }
+    if ("song" in patch) placeRing();
+  });
+
+  updateLegend();
+  mount.replaceChildren(svg.node());
+};
+return {createAtlas};
+}});
+
+define({id: "bc4d7362", inputs: ["FEATURE_LABEL","esc","titleOf","artistOf","Plot","fmt"], outputs: ["createSongCard"], body: (FEATURE_LABEL,esc,titleOf,artistOf,Plot,fmt) => {
+const createSongCard = function createSongCard({ mount, features, genreMean, norm, colorOf, store }) {
+
+  function empty() {
+    mount.innerHTML = `<div class="card-empty"><h3>Song card</h3>
+      <p>Click any song to compare it with the average song in its genre.</p>
+      <p class="hint">Songs are the dots in the mood map and the outermost ring of the sunburst. Or hit Shuffle.</p></div>`;
+  }
+
+  function render(t) {
+    const g = t.playlist_genre;
+    const gm = genreMean.get(g) || {};
+    const rows = features.map(f => ({
+      key: f, feature: FEATURE_LABEL[f],
+      song: norm[f](t[f]), genre: norm[f](gm[f]),
+      rawSong: t[f], rawGenre: gm[f]
+    })).filter(r => Number.isFinite(r.song) && Number.isFinite(r.genre))
+      .sort((a, b) => Math.abs(b.song - b.genre) - Math.abs(a.song - a.genre));
+
+    const gaps = rows.filter(r => Math.abs(r.song - r.genre) > 0.15).slice(0, 2)
+      .map(r => `${r.feature.toLowerCase()} (${r.song > r.genre ? "higher" : "lower"})`);
+    const gapText = gaps.length
+      ? `Biggest gaps from the average ${esc(g)} song: ${gaps.join(" and ")}.`
+      : `This song sits close to the average ${esc(g)} song on every feature.`;
+
+    mount.innerHTML = `
+      <button class="card-close" aria-label="Close song card">×</button>
+      <h3>${esc(titleOf(t))}</h3>
+      <p class="card-artist">${esc(artistOf(t))}</p>
+      <p class="card-genre"><i style="background:${colorOf(g)}"></i>${esc(g)} › ${esc(t.playlist_subgenre)}</p>
+      <p class="card-gap">${gapText}</p>
+      <div class="card-key"><span><b class="dot song"></b> this song</span><span><b class="dot avg"></b> ${esc(g)} average</span></div>
+      <div id="fingerprint"></div>
+      <p class="hint">Each feature is scaled from low to high across the whole library so they can share one axis. Hover a dot for the real values.</p>`;
+    mount.querySelector(".card-close").addEventListener("click", () => store.set({ song: null }));
+
+    const chart = Plot.plot({
+      width: 330, height: 28 * rows.length + 40, marginLeft: 118, marginRight: 14, marginBottom: 30,
+      style: "background: transparent; color: #b3b3b3; font-size: 12px; font-family: Figtree, system-ui, sans-serif; --plot-background: #282828;", // CHANGED: dark theme
+      x: { domain: [0, 1], label: null, ticks: [0, 1], tickFormat: d => (d === 0 ? "low" : "high"), grid: true },
+      y: { domain: rows.map(r => r.feature), label: null },
+      marks: [
+        Plot.link(rows, { x1: "genre", x2: "song", y: "feature", stroke: "#535353", strokeWidth: 2 }),
+        Plot.dot(rows, { x: "genre", y: "feature", r: 5, fill: "#121212", stroke: "#b3b3b3", strokeWidth: 1.6 }),
+        Plot.dot(rows, {
+          x: "song", y: "feature", r: 6, fill: "#1DB954", stroke: "#121212", strokeWidth: 1.2,
+          title: r => `${r.feature}\nthis song: ${fmt(r.key, r.rawSong)}\n${g} average: ${fmt(r.key, r.rawGenre)}`, tip: true
+        })
+      ]
+    });
+    mount.querySelector("#fingerprint").append(chart);
+  }
+
+  store.subscribe(patch => {
+    if (!("song" in patch)) return;
+    patch.song ? render(patch.song) : empty();
+  });
+  empty();
+};
+return {createSongCard};
+}});
+
+</script>
+</head>
+<body>
+<div id="observablehq-center">
+<main id="observablehq-main" class="observablehq">
+<div class="observablehq observablehq--block"><!--:5f8694d7:--></div>
+<style>
+/* Framework-only tweaks: center the page, keep headings out of the link color */
+#observablehq-center { max-width: 1120px; margin: 0 auto !important; padding: 0 32px; }
+#observablehq-main p, #observablehq-main li, #observablehq-main table { max-width: 760px; }
+body h1 a, body h2 a, body h3 a { color: inherit !important; }
+body h1 + h2 { font-style: normal !important; color: var(--muted) !important; }
+</style>
+<h1 id="vibe-atlas" tabindex="-1"><a class="observablehq-header-anchor" href="#vibe-atlas">Vibe Atlas</a></h1>
+<h2 id="spotifys-hidden-mood-scores-decoded" tabindex="-1"><a class="observablehq-header-anchor" href="#spotifys-hidden-mood-scores-decoded">Spotify's hidden mood scores, decoded</a></h2>
+<p>By <strong>Megan Kim</strong></p>
+<p>Ever wonder how a song lands on a certain playlist, or why the algorithm decides it fits your mood? Playlists start with people grouping songs by feeling. Recommendation systems work from numbers instead: every Spotify track carries nine audio features, and three of them drive this project: how positive it sounds (valence), how intense it feels (energy), and how danceable it is. Songs with similar numbers get recommended together.</p>
+<p>This project makes that process visible. It maps <observablehq-loading></observablehq-loading><!--:acd071c8:--> popular Spotify songs across <observablehq-loading></observablehq-loading><!--:d89e603d:--> genres by how they sound rather than how often they're streamed, then walks from raw features to a playlist built from your own mood.</p>
+<h3 id="whats-in-the-data" tabindex="-1"><a class="observablehq-header-anchor" href="#whats-in-the-data">What's in the data</a></h3>
+<p>Each row is one song: its title and artist, the <strong>genre and subgenre of the playlist</strong> it came from, and nine audio features estimated by Spotify.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it measures</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>valence</code></td>
+<td>how positive the music sounds</td>
+<td>0 (sad, dark) to 1 (happy, bright)</td>
+</tr>
+<tr>
+<td><code>energy</code></td>
+<td>intensity and activity</td>
+<td>0 (calm) to 1 (intense)</td>
+</tr>
+<tr>
+<td><code>danceability</code></td>
+<td>how suited it is to dancing</td>
+<td>0 to 1</td>
+</tr>
+<tr>
+<td><code>acousticness</code>, <code>instrumentalness</code>, <code>speechiness</code>, <code>liveness</code></td>
+<td>how acoustic, instrumental, spoken or live it is</td>
+<td>0 to 1</td>
+</tr>
+<tr>
+<td><code>tempo</code></td>
+<td>speed</td>
+<td>beats per minute</td>
+</tr>
+<tr>
+<td><code>loudness</code></td>
+<td>overall volume</td>
+<td>decibels</td>
+</tr>
+</tbody>
+</table>
+<p>The charts below turn those columns into rings, dots and lines. Each section spells out which column becomes which visual element.</p>
+<h3 id="how-to-explore" tabindex="-1"><a class="observablehq-header-anchor" href="#how-to-explore">How to explore</a></h3>
+<ul>
+<li><strong>Pick a genre</strong> below. Every chart follows, and the genre bar sticks to the bottom of your screen as you scroll.</li>
+<li><strong>Hover</strong> anything for the numbers. <strong>Click</strong> a song to open its song card.</li>
+<li>At the end, <strong>turn a mood into a playlist.</strong></li>
+</ul>
+<div class="observablehq observablehq--block"><!--:0ee90784:--></div>
+<h2 id="1-the-library-map" tabindex="-1"><a class="observablehq-header-anchor" href="#1-the-library-map">1. The library map</a></h2>
+<p><strong>Viz 1 · Zoomable sunburst</strong> (D3), with <strong>Viz 2 · Dumbbell chart</strong> (Plot) beside it</p>
+<p>Start with everything. The rings go <strong>genre → subgenre → artist → song</strong>, and each arc is colored by its average score, from <strong>purple (low)</strong> to <strong>lime (high)</strong>. It opens on valence; switch the score with the menu.</p>
+<p><strong>Click an arc</strong> to zoom in, and <strong>click the center</strong> to back out. Click a song, or hit <strong>Shuffle</strong>, and the <strong>song card</strong> opens on the right. That's <strong>Viz 2, a dumbbell chart</strong>: for all nine scores, a green dot (this song) and a hollow dot (its genre's average), joined by a line, with the biggest gaps first.</p>
+<p><strong>From data to viz</strong></p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>playlist_genre</code> → <code>playlist_subgenre</code> → <code>track_artist</code> → <code>track_name</code></td>
+<td>the rings, from the center out</td>
+</tr>
+<tr>
+<td>number of songs in a group</td>
+<td>the width (angle) of its arc</td>
+</tr>
+<tr>
+<td>the group's average of the chosen feature</td>
+<td>the arc's color, purple (low) to lime (high)</td>
+</tr>
+<tr>
+<td>one song's nine features, each scaled 0–1</td>
+<td>the green dots in the dumbbell chart</td>
+</tr>
+<tr>
+<td>the average of the same features across its genre</td>
+<td>the hollow dots</td>
+</tr>
+<tr>
+<td>the difference between the two</td>
+<td>the line joining them; rows are sorted by its length</td>
+</tr>
+</tbody>
+</table>
+<div class="observablehq observablehq--block"><!--:3a3c62d4:--></div>
+<p><strong>What to notice.</strong> Colored by valence, the most positive-sounding corner of the library is <strong><observablehq-loading></observablehq-loading><!--:cc5853d0:--> › <observablehq-loading></observablehq-loading><!--:3948bae1:--></strong> (average <observablehq-loading></observablehq-loading><!--:9fdd213e:-->), and the darkest is <strong><observablehq-loading></observablehq-loading><!--:1752c329:--> › <observablehq-loading></observablehq-loading><!--:7c178c2f:--></strong> (<observablehq-loading></observablehq-loading><!--:9aa151b2:-->). The whole library averages <observablehq-loading></observablehq-loading><!--:2cc1821b:-->. Zoom into both and compare who's in them.</p>
+<h2 id="2-the-mood-map" tabindex="-1"><a class="observablehq-header-anchor" href="#2-the-mood-map">2. The mood map</a></h2>
+<p><strong>Viz 3 · Zoomable scatterplot</strong> (D3)</p>
+<p>Now every dot is a single song, placed by <strong>valence</strong> (left = darker, right = brighter) and <strong>energy</strong> (bottom = calm, top = intense). To keep it readable, it shows the <strong>three biggest genres</strong>; pick any other genre in the bar to swap it in.</p>
+<p>Hit <strong>Take a random tour</strong> and the camera flies from song to song, opening each one's card along the way.</p>
+<p><strong>From data to viz</strong></p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one song</td>
+<td>one dot</td>
+</tr>
+<tr>
+<td><code>valence</code></td>
+<td>horizontal position</td>
+</tr>
+<tr>
+<td><code>energy</code></td>
+<td>vertical position</td>
+</tr>
+<tr>
+<td><code>playlist_genre</code></td>
+<td>color</td>
+</tr>
+<tr>
+<td><code>tempo</code>, <code>danceability</code>, <code>acousticness</code>, <code>speechiness</code></td>
+<td>the tooltip, since the two axes can't show them</td>
+</tr>
+</tbody>
+</table>
+<div class="observablehq observablehq--block"><!--:aad1b2d2:--></div>
+<p><strong>What to notice.</strong> <observablehq-loading></observablehq-loading><!--:8ff6f8f1:-->. <observablehq-loading></observablehq-loading><!--:9d09bc58:--></p>
+<h2 id="3-your-playlist" tabindex="-1"><a class="observablehq-header-anchor" href="#3-your-playlist">3. Your playlist</a></h2>
+<p><strong>Viz 4 · Match map</strong>, a nearest-neighbor scatterplot (Plot)</p>
+<p>Your turn. Pick a vibe, or move the three sliders to build your own. Your answers become a point in energy / valence / danceability space, and the playlist is the <strong>10 songs closest to that point</strong> (max two per artist, so nobody takes over).</p>
+<p>The playlist names itself after whichever vibe sits closest to your answers, and the <strong>match map</strong> beside the list shows the matching as it happens: the ★ is you, and each line runs to a song it picked. Click any song to open its card, and notice which genres end up side by side.</p>
+<p><strong>From data to viz</strong></p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>your three answers: <code>energy</code>, <code>valence</code>, <code>danceability</code></td>
+<td>a target point, the ★</td>
+</tr>
+<tr>
+<td>each song's distance from that point across all three features</td>
+<td>its rank and its % match</td>
+</tr>
+<tr>
+<td>the 10 closest songs (max two per artist)</td>
+<td>the playlist, and the colored dots on the match map</td>
+</tr>
+<tr>
+<td>the line from the ★ to each pick</td>
+<td>the match itself, drawn on <code>valence</code> × <code>energy</code></td>
+</tr>
+<tr>
+<td>the preset vibe nearest your answers</td>
+<td>the playlist's name</td>
+</tr>
+</tbody>
+</table>
+<div class="observablehq observablehq--block"><!--:1d2bb6e8:--></div>
+<hr>
+<h2 id="why-it-matters" tabindex="-1"><a class="observablehq-header-anchor" href="#why-it-matters">Why it matters</a></h2>
+<p>Playlists begin with people. Someone groups songs because they share a feeling: late-night, heartbroken, ready to run. Those human choices become training data. Recommendation systems learn which songs keep appearing together and which ones sound alike, then use those patterns to build playlists for listeners who never chose them. Generative AI playlist tools take the next step: a typed prompt like "rainy Sunday morning" is translated into a target in feature space, and the songs nearest that target are returned. At every stage, a feeling is converted into a measurable similarity.</p>
+<p>This dataset carries the same logic. Its genre labels come from the playlists each song was collected from, and its audio features are Spotify's own estimates of how each song sounds. The four visualizations trace that conversion from data to playlist:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Computation</th>
+<th>Visualization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Represent</strong></td>
+<td>Each song is encoded as a vector of nine audio features, normalized to 0–1 by percentile</td>
+<td>song card (green dots)</td>
+</tr>
+<tr>
+<td><strong>2. Compare</strong></td>
+<td>Each vector is measured against its genre's mean vector, the centroid</td>
+<td>dumbbell chart (gaps, sorted by size)</td>
+</tr>
+<tr>
+<td><strong>3. Organize</strong></td>
+<td>Songs are structured two ways: by label hierarchy (genre › subgenre › artist) and by position in feature space (valence × energy)</td>
+<td>sunburst vs. mood map</td>
+</tr>
+<tr>
+<td><strong>4. Retrieve</strong></td>
+<td>A user's mood becomes a query point; Euclidean distance ranks every song, and the 10 nearest (max two per artist) form the playlist</td>
+<td>match map (★ and lines)</td>
+</tr>
+</tbody>
+</table>
+<p>Step 3 is where the two structures disagree. Among the three biggest genres, a typical song sits <observablehq-loading></observablehq-loading><!--:4aa6149b:--> from its own genre's average valence, while the genres' averages are only <observablehq-loading></observablehq-loading><!--:0de944f7:--> apart. Variation <strong>within</strong> a label is larger than variation <strong>between</strong> labels. Ms. Lauryn Hill's "Doo Wop (That Thing)" and Wu-Tang Clan's "C.R.E.A.M." share one label, hip-hop › 90s, yet the retrieval step places them beside Don McLean's "American Pie" and Hozier's "Would That I": four artists across three genres, all within the same neighborhood of feature space. The label records where a song was <strong>filed</strong>; the vector records how it <strong>sounds</strong>.</p>
+<h3 id="two-kinds-of-metadata" tabindex="-1"><a class="observablehq-header-anchor" href="#two-kinds-of-metadata">Two kinds of metadata</a></h3>
+<p>Music archives are traditionally organized by <strong>descriptive metadata</strong>: artist, title, release date, record label, genre. These fields are assigned by people from controlled vocabularies and describe a recording from the outside. Audio features are <strong>content-derived metadata</strong>, computed from the signal itself and central to music information retrieval (MIR). Descriptive metadata answers <em>what is this and where does it belong</em>; content-derived metadata answers <em>what is it like</em>, which is closer to how listeners actually search.</p>
+<p>Streaming platforms already retrieve by the second kind, while most catalogs and archives are still browsed by the first. The sunburst presents the archive's view, a hierarchy of labels. The mood map and match map present the algorithm's view, a space of measured qualities.</p>
+<h3 id="making-the-model-inspectable" tabindex="-1"><a class="observablehq-header-anchor" href="#making-the-model-inspectable">Making the model inspectable</a></h3>
+<p>A finished playlist conceals its own decisions. This one represents each song with three features, weighs them equally, and depends on Spotify's proprietary definitions of qualities like "positive" and "danceable." Each is a modeling choice rather than a property of the music. Rendering the distance from the ★ to each pick, interactively and in real time, turns an opaque output into a process a viewer can inspect and question: why this neighbor, why these features, and whose definition of mood.</p>
+<h3 id="about-the-data" tabindex="-1"><a class="observablehq-header-anchor" href="#about-the-data">About the data</a></h3>
+<p><strong>Source.</strong> <a href="https://www.kaggle.com/datasets/solomonameh/spotify-music-dataset" target="_blank" rel="noopener noreferrer">Spotify Music Dataset</a> by solomonameh on Kaggle (ODbL). This page uses the popular-tracks file: <observablehq-loading></observablehq-loading><!--:ea816090:--> rows, cleaned to <observablehq-loading></observablehq-loading><!--:acd071c8-1:--> unique songs across <observablehq-loading></observablehq-loading><!--:d89e603d-1:--> genres.</p>
+<p><strong>Keep in mind.</strong> Genre is the label of the playlist a song came from, not of the song itself. The audio features are Spotify's estimates, and the data is a snapshot with no audio, so these charts describe patterns rather than explain them.</p>
+<p><strong>Credits.</strong> Designed and built by Megan (Sohee) Kim as a final project for Programming Interactive Visualization (INFO 616), Pratt Institute, Fall 2026. The zoomable sunburst and smooth zooming adapt Mike Bostock's Observable examples (ISC license). Built with D3.js and Observable Plot · <a href="https://observablehq.com/d/1495767221497803" target="_blank" rel="noopener noreferrer">Observable notebook</a> · <a href="https://github.com/soheemegankim/vibe-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+<!-- ───────── Code: data pipeline and chart functions (hidden on the page) ───────── -->
+<div class="observablehq observablehq--block"><!--:867b224c:--></div>
+<div class="observablehq observablehq--block"><!--:354b31a0:--></div>
+<div class="observablehq observablehq--block"><!--:dfeddece:--></div>
+<div class="observablehq observablehq--block"><!--:cba9cae5:--></div>
+<div class="observablehq observablehq--block"><!--:faa46ed7:--></div>
+<div class="observablehq observablehq--block"><!--:43267d3a:--></div>
+<div class="observablehq observablehq--block"><!--:b9337665:--></div>
+<div class="observablehq observablehq--block"><!--:36abe294:--></div>
+<div class="observablehq observablehq--block"><!--:e9da85b2:--></div>
+<div class="observablehq observablehq--block"><!--:57a09f1c:--></div>
+<div class="observablehq observablehq--block"><!--:49ed67d4:--></div>
+<div class="observablehq observablehq--block"><!--:b7943639:--></div>
+<div class="observablehq observablehq--block"><!--:7c36c92d:--></div>
+<div class="observablehq observablehq--block"><!--:3f62c721:--></div>
+<div class="observablehq observablehq--block"><!--:af8972fe:--></div>
+<div class="observablehq observablehq--block"><!--:03fa737a:--></div>
+<div class="observablehq observablehq--block"><!--:e3a24a52:--></div>
+<div class="observablehq observablehq--block"><!--:5e803aa6:--></div>
+<div class="observablehq observablehq--block"><!--:7ce90a01:--></div>
+<div class="observablehq observablehq--block"><!--:56ab638b:--></div>
+<div class="observablehq observablehq--block"><!--:8ce12e3b:--></div>
+<div class="observablehq observablehq--block"><!--:367aa074:--></div>
+<div class="observablehq observablehq--block"><!--:5e9105f1:--></div>
+<div class="observablehq observablehq--block"><!--:d90d2348:--></div>
+<div class="observablehq observablehq--block"><!--:67e8ebbe:--></div>
+<div class="observablehq observablehq--block"><!--:e3094a62:--></div>
+<div class="observablehq observablehq--block"><!--:2c2f1ad3:--></div>
+<div class="observablehq observablehq--block"><!--:31c8182a:--></div>
+<div class="observablehq observablehq--block"><!--:7e624169:--></div>
+<div class="observablehq observablehq--block"><!--:bab6fb5f:--></div>
+<div class="observablehq observablehq--block"><!--:8515738a:--></div>
+<div class="observablehq observablehq--block"><!--:bbd7dc0e:--></div>
+<div class="observablehq observablehq--block"><!--:bc4d7362:--></div>
+</main>
+<footer id="observablehq-footer">
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-11T16:41:11">Dec 11, 2026</a>.</div>
+</footer>
+</div>
+</body>
+</html>
